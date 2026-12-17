@@ -231,7 +231,7 @@ Implementado actualmente:
 - Middleware centralizado de errores.
 - Middleware de validación de cuerpo con Zod.
 - Registro e inicio de sesión con Argon2id.
-- Registro multi-tenant: el usuario crea un negocio como `owner` o se une como `member` con código de invitación; cada usuario pertenece a un negocio.
+- Registro multi-tenant requerido: crear negocio como `owner` o unirse como `member` mediante invitación asociada a un email específico (ver contrato abajo). No marcar como implementado hasta completar app, API y migraciones.
 - La API incluye `businessId` y rol en el usuario autenticado; todo futuro dato operativo debe consultarse dentro de ese negocio.
 - Access tokens JWT con algoritmo explícito, issuer y audience.
 - Refresh tokens opacos con persistencia de hashes, rotación y revocación.
@@ -249,6 +249,17 @@ Pendiente:
 - Pruebas automatizadas.
 
 No se debe describir como implementada ninguna función pendiente.
+
+## Contrato requerido: registro y códigos de invitación
+
+El registro debe ofrecer exactamente estos dos flujos:
+
+1. **Con código de invitación:** un usuario de la empresa genera una invitación para un email específico y comparte el código con esa persona. Al ingresar el código, la app debe obtener y mostrar el email invitado y, si está disponible, el nombre de la empresa. El email queda bloqueado para edición. La persona invitada solo ingresa la contraseña que elija; la API debe validar que el código corresponde a ese email antes de crear la cuenta y asociarla a la empresa como `member`.
+2. **Sin código de invitación:** la persona ingresa nombre de empresa, email y contraseña. La API crea la empresa y la cuenta, y asigna el rol `owner`.
+
+El código no es una invitación genérica a la empresa: queda ligado al email destinatario. No permitir completar el alta con otro email usando ese código. La validación y la asociación a la empresa son responsabilidad de la API; el cliente presenta el flujo y bloquea la edición del email tras resolver el código.
+
+Este contrato describe el comportamiento requerido; no debe considerarse implementado hasta que API, esquema/migraciones y app lo soporten de punta a punta.
 
 ## Estructura real de `carsa-api`
 
