@@ -392,6 +392,11 @@ Dominios previstos:
 
 No crear roles, permisos ni reglas de negocio que no estén definidos por un requerimiento explícito.
 
+## Flujo Git
+
+- No crear commits ni ejecutar `git push` por iniciativa propia. El usuario gestiona commits y pushes.
+- Después de completar cambios, dejarlos en el working tree y resumir los archivos modificados; publicar cambios solo si el usuario lo pide explícitamente.
+
 ## Desarrollo antes de finalizar tareas
 
 1. Revisar la estructura y el alcance del cambio en ambos repositorios.
